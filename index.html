@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MATA JAI KAUR PUBLIC SCHOOL</title>
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    margin: 0;
+}
+
+header {
+    background: #0b3d2e;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 560px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 2px solid #7b1e1e;
+    border-radius: 8px;
+}
+
+h2 {
+    text-align: center;
+    color: #7b1e1e;
+    margin-bottom: 25px;
+}
+
+label {
+    font-weight: bold;
+    color: #0b3d2e;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    background: #7b1e1e;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5f1515;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f4f9f7;
+    border-left: 5px solid #0b3d2e;
+    display: none;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.congrats {
+    margin-top: 18px;
+    font-weight: bold;
+    color: #0b3d2e;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<header>MATA JAI KAUR PUBLIC SCHOOL</header>
+
+<div class="container">
+
+<h2>Student Microsoft Account Details</h2>
+
+<label>Enter Admission Number</label>
+<input type="text" id="admn" placeholder="Enter Admission Number">
+
+<button onclick="showDetails()">Get Account Details</button>
+
+<div class="error" id="errorMsg"></div>
+
+<div class="result" id="resultBox">
+    <p><strong>Username:</strong> <span id="username"></span></p>
+    <p><strong>Password:</strong> <span id="password"></span></p>
+
+    <div class="congrats">
+        Congrats! You have got a new school Microsoft Teams Account.<br>
+        You can also now use Microsoft Office 365 (Student Version) for free.
+    </div>
+</div>
+
+</div>
+
+<script>
+/* ===================================================
+   AUTO-GENERATED FROM 8A WITH PWD.xlsx
+   TOTAL RECORDS: 44
+   =================================================== */
+
+const studentDatabase = {
+"10041":{"username":"aarshia10041@mjkpsdelhi.onmicrosoft.com","password":"N&773872462602ox"},
+"9961":{"username":"agamjot9961@mjkpsdelhi.onmicrosoft.com","password":"K)606692154407uj"},
+"9896":{"username":"arnav9896@mjkpsdelhi.onmicrosoft.com","password":"W^095692931601ux"},
+"9927":{"username":"arshdeep9927@mjkpsdelhi.onmicrosoft.com","password":"M^979108732388um"},
+"10554":{"username":"arush10554@mjkpsdelhi.onmicrosoft.com","password":"M@935530805352ud"},
+"9952":{"username":"ashgun9952@mjkpsdelhi.onmicrosoft.com","password":"Q*942453308525oc"},
+"11460":{"username":"ayaan11460@mjkpsdelhi.onmicrosoft.com","password":"V(061344705259ar"},
+"10054":{"username":"baani10054@mjkpsdelhi.onmicrosoft.com","password":"G)182408108406ot"},
+"9926":{"username":"bhavtej9926@mjkpsdelhi.onmicrosoft.com","password":"S%344936286985aj"},
+"9935":{"username":"dashmeet9935@mjkpsdelhi.onmicrosoft.com","password":"N*408661639444ow"},
+"10068":{"username":"deepali10068@mjkpsdelhi.onmicrosoft.com","password":"D/396593787277us"},
+"9917":{"username":"diksha9917@mjkpsdelhi.onmicrosoft.com","password":"D@082788583388av"},
+"10094":{"username":"ekamjot10094@mjkpsdelhi.onmicrosoft.com","password":"Y@930772251689ok"},
+"9944":{"username":"ganeev9944@mjkpsdelhi.onmicrosoft.com","password":"T$232222480839uz"},
+"10018":{"username":"garvdeep10018@mjkpsdelhi.onmicrosoft.com","password":"S(215517406798av"},
+"9996":{"username":"gurmehar9996@mjkpsdelhi.onmicrosoft.com","password":"L$582258316359uv"},
+"10026":{"username":"hariang10026@mjkpsdelhi.onmicrosoft.com","password":"B.309978783623ax"},
+"11940":{"username":"harleen11940@mjkpsdelhi.onmicrosoft.com","password":"M%011365181039al"},
+"11939":{"username":"harshpreet11939@mjkpsdelhi.onmicrosoft.com","password":"W*837899523568ac"},
+"10020":{"username":"ikman10020@mjkpsdelhi.onmicrosoft.com","password":"P#110861665026uz"},
+"11443":{"username":"jaksh11443@mjkpsdelhi.onmicrosoft.com","password":"P/326554652238ap"},
+"9947":{"username":"japman9947@mjkpsdelhi.onmicrosoft.com","password":"M^368040263460ak"},
+"10271":{"username":"jeevika10271@mjkpsdelhi.onmicrosoft.com","password":"D)312538877199ul"},
+"9950":{"username":"karandeep9950@mjkpsdelhi.onmicrosoft.com","password":"M(415520462353am"},
+"11501":{"username":"kavinn11501@mjkpsdelhi.onmicrosoft.com","password":"Q^405235792482ut"},
+"10566":{"username":"kimayra10566@mjkpsdelhi.onmicrosoft.com","password":"Y#956863965609am"},
+"10077":{"username":"mahanya10077@mjkpsdelhi.onmicrosoft.com","password":"G(037087206060uv"},
+"10036":{"username":"mahiraj10036@mjkpsdelhi.onmicrosoft.com","password":"B.342522585251up"},
+"10021":{"username":"manraaj10021@mjkpsdelhi.onmicrosoft.com","password":"C)904553352821az"},
+"9908":{"username":"parneet9908@mjkpsdelhi.onmicrosoft.com","password":"Z)769149773954ac"},
+"9979":{"username":"prabhgun9979@mjkpsdelhi.onmicrosoft.com","password":"C.763913708342ak"},
+"9974":{"username":"prabhnoor9974@mjkpsdelhi.onmicrosoft.com","password":"L#949096643405oy"},
+"10045":{"username":"preeti10045@mjkpsdelhi.onmicrosoft.com","password":"Q^181956984050oc"},
+"9995":{"username":"ratanjot9995@mjkpsdelhi.onmicrosoft.com","password":"S#146357509825of"},
+"9929":{"username":"samrath9929@mjkpsdelhi.onmicrosoft.com","password":"W%786037163425ad"},
+"10553":{"username":"shivaansh10553@mjkpsdelhi.onmicrosoft.com","password":"X*118344535265of"},
+"9991":{"username":"sidhak9991@mjkpsdelhi.onmicrosoft.com","password":"X#304733424943of"},
+"9971":{"username":"soumil9971@mjkpsdelhi.onmicrosoft.com","password":"K*815669061533or"},
+"10269":{"username":"tanmay10269@mjkpsdelhi.onmicrosoft.com","password":"D*159510135939ab"},
+"9954":{"username":"tisman9954@mjkpsdelhi.onmicrosoft.com","password":"Q.019134666211an"},
+"10043":{"username":"vanshika10043@mjkpsdelhi.onmicrosoft.com","password":"D*609211499099ox"},
+"9977":{"username":"vardaan9977@mjkpsdelhi.onmicrosoft.com","password":"Y(173642855311ob"},
+"10042":{"username":"vidit10042@mjkpsdelhi.onmicrosoft.com","password":"H&755471649987oh"},
+"10040":{"username":"yatika10040@mjkpsdelhi.onmicrosoft.com","password":"S%687587132309um"},
+};
+
+function showDetails() {
+    const admn = document.getElementById("admn").value.trim();
+    const error = document.getElementById("errorMsg");
+    const result = document.getElementById("resultBox");
+
+    error.textContent = "";
+    result.style.display = "none";
+
+    if (studentDatabase[admn]) {
+        document.getElementById("username").textContent =
+            studentDatabase[admn].username;
+        document.getElementById("password").textContent =
+            studentDatabase[admn].password;
+        result.style.display = "block";
+    } else {
+        error.textContent = "Admission Number not found. Please check and try again.";
+    }
+}
+</script>
+
+</body>
+</html>
